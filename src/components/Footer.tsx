@@ -31,6 +31,9 @@ export default function Footer() {
             <li>
               <a href="#products" className="hover:text-white">Snook POS</a>
             </li>
+            <li>
+              <a href="#products" className="hover:text-white">Retail POS</a>
+            </li>
           </ul>
         </div>
 
