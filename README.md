@@ -74,7 +74,7 @@ devper-web/
 
 ## หมายเหตุ
 
-- เว็บนี้เป็น **static export (SPA)** ไม่มี backend — Cloudflare Pages ส่งทุก path ที่ไม่ตรงกับไฟล์กลับไปที่ `/index.html` เอง (SPA mode เพราะไม่มี `404.html`) จึงใช้ client-side routing ได้
+- เว็บนี้เป็น **static site หน้าเดียว** ไม่มี backend — path ที่ไม่มีไฟล์ได้ `public/404.html` พร้อม status 404 ห้ามลบไฟล์นี้: ถ้าไม่มี Cloudflare Pages จะตอบ `/index.html` เป็น 200 แม้แต่ไฟล์ใต้ `/assets/` ที่หายไป และ `_headers` จะสั่งให้ cache HTML นั้นแทน JS นานหนึ่งปี ถ้าจะเพิ่ม route ใหม่ ต้องมีไฟล์ HTML หรือ rule ใน `_redirects` ของ route นั้น
 - `public/_headers` ให้ Cloudflare Pages cache ไฟล์ใต้ `/assets/` (มี hash ในชื่อ) นานหนึ่งปีแบบ immutable ส่วน HTML ใช้ค่า default ของ Pages (`max-age=0, must-revalidate`) จึงเห็น deploy ใหม่ทันทีที่โหลดครั้งถัดไป
 - แบรนด์: DevPer — ระบบ POS และการจัดการร้านค้าครบวงจร
 - เชื่อมโยงกับ [devper-api](../devper-api/) (reverse proxy Cloud Run) สำหรับบริการ backend จริง

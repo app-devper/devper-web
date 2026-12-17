@@ -1,7 +1,7 @@
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden">
-      {/* background glow */}
+    <section className="relative isolate -mt-16 overflow-hidden">
+      {/* background glow: the section is isolated so -z-10 stays above the page background */}
       <div
         className="pointer-events-none absolute inset-0 -z-10"
         aria-hidden="true"
@@ -11,9 +11,9 @@ export default function Hero() {
         <div className="absolute top-80 -right-40 h-[400px] w-[400px] rounded-full bg-fuchsia-500/10 blur-3xl" />
       </div>
 
-      <div className="mx-auto max-w-6xl px-6 pt-20 pb-28 text-center">
+      <div className="mx-auto max-w-6xl px-6 pt-36 pb-28 text-center">
         <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs font-medium text-slate-300">
-          <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+          <span className="h-2 w-2 rounded-full bg-emerald-400 motion-safe:animate-pulse" />
           เปิดให้ทดลองใช้งานฟรีแล้ววันนี้
         </span>
 
